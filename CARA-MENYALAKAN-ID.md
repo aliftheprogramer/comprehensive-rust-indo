@@ -19,11 +19,30 @@ Beri nama folder `comprehensive-rust` jika Anda ingin memakai `rakit.sh` dari re
 
 ## Pasang alat (sekali saja)
 
-Butuh `cargo` (lewat [rustup](https://rustup.rs)).
+Butuh `cargo` (lewat [rustup](https://rustup.rs)). Ada dua jalan:
+
+**A. Jika mesin punya [Bazel](https://bazel.build)** (bukan `cargo`!):
 
 ```bash
-cargo xtask install-tools     # mengompilasi mdbook-course, mdbook-gettext, mdbook-svgbob, dll. (lama)
+cargo xtask install-tools     # memanggil `bazel build ...`, lalu menyalin biner ke ~/.cargo/bin
 ```
+
+Tanpa Bazel perintah ini gagal dengan `bazel ... No such file or directory`.
+
+**B. Tanpa Bazel: pasang alat satu per satu dengan `cargo install`** (versi mengikuti `MODULE.bazel`;
+kompilasinya lama, belasan sampai puluhan menit):
+
+```bash
+cargo install mdbook --version 0.5.3
+cargo install mdbook-i18n-helpers --version 0.4.0     # menyediakan mdbook-gettext dan mdbook-xgettext
+cargo install mdbook-linkcheck2 --version 0.12.0
+cargo install mdbook-pandoc --version 0.11.0
+cargo install mdbook-svgbob --version 0.3.1
+cargo install --path mdbook-course
+cargo install --path mdbook-exerciser
+```
+
+Pastikan `~/.cargo/bin` ada di `PATH`, lalu cek: `mdbook --version`.
 
 ## Nyalakan
 
@@ -62,6 +81,7 @@ git merge upstream/main          # selesaikan konflik di po/id.po bila ada
 | Gejala | Solusi |
 |---|---|
 | `cargo xtask` tidak ditemukan | Jalankan dari folder utama repo ini (yang berisi `Cargo.toml`) |
-| `mdbook-...: command not found` | Jalankan `cargo xtask install-tools`, pastikan `~/.cargo/bin` ada di `PATH` |
+| `bazel ... No such file or directory` | Mesin tidak punya Bazel. Pakai jalan B (`cargo install`) di atas |
+| `mdbook-...: command not found` | Alat belum terpasang (lihat "Pasang alat"), pastikan `~/.cargo/bin` ada di `PATH` |
 | Port 3000 terpakai | Hentikan proses lain di port itu |
 | Halaman tetap Inggris | Pastikan memakai `-l id` |
